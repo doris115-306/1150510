@@ -1,0 +1,2437 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>秋千上的婚禮：森林魔法大冒險</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Canopy base surfaces (earth strata & sketchbook paper) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+      --error-container: #fae2e1;
+      --on-error-container: #7a1c1b;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Colored-pencil fantasy illustration palette tokens */
+      --pencil-ink: #3b352e;
+      --pencil-sky-top: #dcead8;
+      --pencil-sky-bottom: #f6efe0;
+      --pencil-sun: #f3cc7a;
+      --pencil-hill-far: #b8ceb3;
+      --pencil-hill-mid: #8eb088;
+      --pencil-ground: #c8b896;
+      --pencil-grass: #6b9664;
+      --pencil-bark: #7d5b42;
+      --pencil-bark-dark: #5c402c;
+      --pencil-foliage-light: #89b57d;
+      --pencil-foliage-deep: #4b7b52;
+      --pencil-lily-petal: #fffdf8;
+      --pencil-lily-center: #e5a93c;
+      --pencil-skin: #fbd9bc;
+      --pencil-cheek: #eb9d8c;
+      --pencil-mage-cloak: #456d84;
+      --pencil-mage-trim: #d99b43;
+      --pencil-crystal: #61b5a8;
+      --pencil-crystal-glow: #bcebe3;
+      --pencil-gold: #df9f34;
+      --pencil-gold-bright: #f7cf6a;
+      --pencil-potion: #d65a52;
+      --pencil-potion-light: #f2a29b;
+      --pencil-charm: #9468a6;
+      --pencil-charm-light: #dfcce8;
+
+      /* Monster colored-pencil tokens */
+      --wolf-fur: #8f8275;
+      --wolf-fur-light: #c9bfb4;
+      --wolf-eye: #e59b32;
+      --scorpion-shell: #8a566b;
+      --scorpion-dark: #5c3445;
+      --scorpion-venom: #76b852;
+      --demon-body: #6a6282;
+      --demon-mist: #aba3c4;
+      --demon-horn: #d8a962;
+      --dragon-scale: #4a7c59;
+      --dragon-belly: #d8be85;
+      --dragon-wing: #a85438;
+      --boss-cloak: #3c324a;
+      --boss-armor: #6c597a;
+      --boss-crown: #e0a73b;
+      --boss-aura: #c45450;
+
+      /* Shop illustration tokens */
+      --shop-wood: #a3744b;
+      --shop-wood-light: #cfa478;
+      --shop-awning-a: #366948;
+      --shop-awning-b: #f2d4a7;
+      --shop-owl: #9e7a56;
+      --shop-owl-chest: #ebd9be;
+
+      /* Semantic tokens */
+      --positive: #2d6a42;
+      --warning: #a86419;
+      --focus: #366948;
+
+      /* Fonts (Chinese Taiwan priority + Canopy voices) */
+      --font-headline: 'Noto Serif TC', 'Literata', serif;
+      --font-body: 'Noto Sans TC', 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Shape & effects */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.1);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --border-sketch: 2px dashed rgb(115 120 114 / 0.38);
+      --focus-glow: 0 0 0 3px rgb(54 105 72 / 0.28);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      color: var(--on-surface);
+      background-color: var(--background);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgb(216 239 224 / 0.35), transparent 42%),
+        radial-gradient(circle at 85% 24%, rgb(242 212 167 / 0.35), transparent 38%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-md);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header */
+    .hero-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+    }
+
+    .hero-title-group {
+      flex: 1 1 420px;
+    }
+
+    .kicker {
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.18;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      font-size: var(--body-size);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .record-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-soft);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-soft-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-tertiary {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .btn-tertiary:hover:not(:disabled) {
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    .btn-armed {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* 5-Stage Canopy Adventure Strip */
+    .stage-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .stage-strip-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .stage-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      flex: 1 1 auto;
+      justify-content: flex-end;
+    }
+
+    .stage-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      color: var(--secondary);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+
+    .stage-cell-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      opacity: 0.85;
+    }
+
+    .stage-cell.is-active {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .stage-cell.is-done {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+    }
+
+    /* Player HUD Bar */
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .hud-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .hud-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .hud-value {
+      font-family: var(--font-headline);
+      font-size: 1.375rem;
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-xs);
+    }
+
+    .hud-sub {
+      font-size: 0.8125rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    .hp-track {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+
+    .hp-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .hp-fill.is-low {
+      background: var(--error);
+    }
+
+    .hp-fill.is-mid {
+      background: var(--warning);
+    }
+
+    .bag-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .bag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      border: 0;
+    }
+
+    .bag-chip-btn {
+      cursor: pointer;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .bag-chip-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .bag-chip-btn:disabled {
+      background: var(--surface-container);
+      color: var(--secondary);
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Main Workspace */
+    .arena-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .scene-card {
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .scene-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .scene-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .scene-progress-text {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .canvas-stage {
+      position: relative;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: var(--background);
+      border: var(--border-sketch);
+      min-height: 260px;
+    }
+
+    .scene-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .combat-bars {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .combatant-box {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-soft);
+    }
+
+    .combatant-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    .combatant-hp-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .monster-hp-fill {
+      background: var(--data-3);
+    }
+
+    .combat-log-strip {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+    }
+
+    /* Action / Quiz / Shop / Summary Panel */
+    .action-card {
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .topic-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .streak-tag {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    .question-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.45;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid transparent;
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: var(--surface-container);
+      box-shadow: var(--shadow-soft-hover);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      flex: 0 0 auto;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .option-btn.is-correct {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .option-btn.is-correct .option-letter {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      box-shadow: 0 0 0 2px var(--error);
+    }
+
+    .option-btn.is-wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Feedback Banner */
+    .feedback-panel {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .feedback-panel.is-success {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .feedback-panel.is-danger {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .feedback-panel.is-revive {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+
+    .feedback-detail {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+
+    .keyboard-hint {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    /* Shop Cards */
+    .shop-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .shop-item {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border: var(--border-soft);
+    }
+
+    .shop-item-info {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex: 1 1 220px;
+    }
+
+    .shop-icon-box {
+      flex: 0 0 auto;
+      width: 48px;
+      height: 48px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .shop-item-title {
+      font-weight: 700;
+      margin: 0 0 var(--space-xs) 0;
+      font-size: 1rem;
+    }
+
+    .shop-item-desc {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .shop-item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .price-badge {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--tertiary);
+    }
+
+    /* Summary & Mistake Review */
+    .summary-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .metric-tile {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+    }
+
+    .metric-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+
+    .metric-val {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .mistake-list {
+      display: grid;
+      gap: var(--space-sm);
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: var(--space-xs);
+    }
+
+    .mistake-card {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+      font-size: 0.875rem;
+    }
+
+    .mistake-q {
+      font-weight: 700;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .mistake-ans {
+      margin: 0;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .mistake-chosen {
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--error);
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Source Footer */
+    .source-footer {
+      padding: var(--space-sm) 0;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-top: var(--border-soft);
+    }
+
+    /* Battle SVG animations (GPU-safe transform & opacity) */
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes actorShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(5px); }
+    }
+
+    @keyframes mageCast {
+      0% { transform: translateX(0); }
+      40% { transform: translateX(18px); }
+      100% { transform: translateX(0); }
+    }
+
+    @keyframes monsterLunge {
+      0% { transform: translateX(0); }
+      40% { transform: translateX(-22px); }
+      100% { transform: translateX(0); }
+    }
+
+    @keyframes spellBurst {
+      0% { opacity: 0; transform: scale(0.4); }
+      35% { opacity: 1; transform: scale(1.12); }
+      100% { opacity: 0; transform: scale(1.35); }
+    }
+
+    @keyframes popFloat {
+      0% { opacity: 0; transform: translateY(10px) scale(0.85); }
+      25% { opacity: 1; transform: translateY(-4px) scale(1); }
+      100% { opacity: 0; transform: translateY(-26px) scale(0.95); }
+    }
+
+    .anim-float {
+      animation: floatBob 3.2s var(--ease-in-out) infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .is-casting {
+      animation: mageCast 380ms var(--ease-out);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .is-lunging {
+      animation: monsterLunge 380ms var(--ease-out);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .is-hurt {
+      animation: actorShake 420ms var(--ease-out);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .spell-fx {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .spell-fx.is-active {
+      animation: spellBurst 520ms var(--ease-out) forwards;
+    }
+
+    .float-popup {
+      position: absolute;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      pointer-events: none;
+      opacity: 0;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .float-popup.is-dmg-monster {
+      right: 18%;
+      top: 22%;
+      color: var(--primary);
+    }
+
+    .float-popup.is-dmg-player {
+      left: 16%;
+      top: 22%;
+      color: var(--error);
+    }
+
+    .float-popup.is-heal-player {
+      left: 16%;
+      top: 20%;
+      color: var(--positive);
+    }
+
+    .float-popup.is-popping {
+      animation: popFloat 900ms var(--ease-out) forwards;
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 900px) {
+      .arena-grid {
+        grid-template-columns: 1fr;
+      }
+      .hud-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-sm);
+      }
+      .hud-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-sm);
+      }
+      .combat-bars {
+        grid-template-columns: 1fr;
+      }
+      .stage-cells {
+        justify-content: flex-start;
+      }
+      .card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="hero-header">
+      <div class="hero-title-group">
+        <p class="kicker">國小三年級國語・《秋千上的婚禮》</p>
+        <h1>秋千上的婚禮：森林魔法大冒險</h1>
+        <p class="subtitle">扮演 HP 100 的見習魔法師，答對題庫咒語擊退 5 關森林魔物，善用金幣到魔法小舖補強戰力！</p>
+      </div>
+      <div class="header-actions">
+        <span class="record-pill" id="best-record-pill">冒險紀錄：尚未通關</span>
+        <button type="button" class="btn btn-secondary btn-compact" id="sound-toggle-btn" onclick="toggleSound()">
+          音效：開啟
+        </button>
+        <button type="button" class="btn btn-secondary btn-compact" id="reset-game-btn" onclick="handleResetClick(this)">
+          重新開始
+        </button>
+      </div>
+    </header>
+
+    <!-- 5-Stage Almanac Strip -->
+    <nav class="stage-strip" aria-label="冒險關卡進度">
+      <span class="stage-strip-label">冒險路線 5 關</span>
+      <div class="stage-cells" id="stage-strip-cells"></div>
+    </nav>
+
+    <!-- Player HUD -->
+    <section class="hud-grid" aria-label="魔法師狀態欄">
+      <div class="hud-card">
+        <div class="hud-label">
+          <span>魔法師生命值 HP</span>
+          <span class="hud-sub" id="hud-hp-status">狀態良好</span>
+        </div>
+        <div class="hud-value">
+          <span id="hud-hp-text">100</span>
+          <span class="hud-sub">/ 100</span>
+        </div>
+        <div class="hp-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="hud-hp-aria">
+          <div class="hp-fill" id="hud-hp-bar" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <div class="hud-card">
+        <div class="hud-label">
+          <span>魔法攻擊力</span>
+          <span class="hud-sub" id="hud-crystal-count">攻擊水晶 0 顆</span>
+        </div>
+        <div class="hud-value">
+          <span id="hud-atk-text">25</span>
+          <span class="hud-sub">點傷害／題</span>
+        </div>
+      </div>
+
+      <div class="hud-card">
+        <div class="hud-label">
+          <span>冒險金幣</span>
+          <span class="hud-sub">答對 +20 金幣</span>
+        </div>
+        <div class="hud-value">
+          <span id="hud-gold-text">20</span>
+          <span class="hud-sub">枚</span>
+        </div>
+      </div>
+
+      <div class="hud-card">
+        <div class="hud-label">
+          <span>冒險背包道具</span>
+          <span class="hud-sub" id="hud-revive-text">復活符 0 張</span>
+        </div>
+        <div class="bag-actions">
+          <button type="button" class="bag-chip bag-chip-btn" id="quick-potion-btn" onclick="usePotion()">
+            飲用回血藥水 (+35 HP) ×<span id="hud-potion-count">0</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Battle / Shop / Settlement Arena -->
+    <main class="arena-grid">
+      <!-- Left: Hand-Drawn Colored Pencil Forest / Shop Visual Stage -->
+      <section class="card scene-card" aria-label="手繪森林與商店冒險舞台">
+        <div class="scene-header">
+          <span class="scene-badge" id="scene-mode-badge">第 1 關・迷霧森林入口</span>
+          <span class="scene-progress-text" id="scene-progress-text">已作答 0 題・正確率 0%</span>
+        </div>
+
+        <div class="canvas-stage" id="canvas-stage">
+          <svg class="scene-svg" viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <!-- Colored-pencil organic line wobble filter -->
+              <filter id="pencil-sketch" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" result="noise" seed="7"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.7" xChannelSelector="R" yChannelSelector="G"/>
+              </filter>
+
+              <!-- Colored-pencil diagonal cross-hatch pattern -->
+              <pattern id="pencil-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="var(--pencil-ink)" stroke-width="0.7" stroke-opacity="0.14"/>
+              </pattern>
+
+              <linearGradient id="forest-sky-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--pencil-sky-top)"/>
+                <stop offset="100%" stop-color="var(--pencil-sky-bottom)"/>
+              </linearGradient>
+
+              <linearGradient id="ground-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--pencil-grass)"/>
+                <stop offset="100%" stop-color="var(--pencil-ground)"/>
+              </linearGradient>
+
+              <radialGradient id="sun-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="var(--pencil-sun)" stop-opacity="0.8"/>
+                <stop offset="100%" stop-color="var(--pencil-sun)" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Sky & Sunbeams -->
+            <rect x="0" y="0" width="720" height="340" fill="url(#forest-sky-grad)"/>
+            <circle cx="585" cy="70" r="85" fill="url(#sun-glow)"/>
+            <circle cx="585" cy="70" r="32" fill="var(--pencil-sun)" fill-opacity="0.75" filter="url(#pencil-sketch)"/>
+
+            <!-- Distant Hills & Forest Layers (Colored Pencil) -->
+            <g filter="url(#pencil-sketch)">
+              <path d="M-10,230 Q140,165 310,210 T730,195 L730,340 L-10,340 Z" fill="var(--pencil-hill-far)" fill-opacity="0.85"/>
+              <path d="M-10,248 Q190,195 390,235 T730,222 L730,340 L-10,340 Z" fill="var(--pencil-hill-mid)" fill-opacity="0.78"/>
+
+              <!-- Left Pine & Canopy Trees -->
+              <rect x="38" y="135" width="20" height="125" rx="4" fill="var(--pencil-bark)" stroke="var(--pencil-ink)" stroke-width="1.8"/>
+              <path d="M12,155 Q48,78 86,155 Z" fill="var(--pencil-foliage-deep)" stroke="var(--pencil-ink)" stroke-width="1.8"/>
+              <path d="M20,122 Q48,54 78,122 Z" fill="var(--pencil-foliage-light)" stroke="var(--pencil-ink)" stroke-width="1.8"/>
+
+              <rect x="108" y="160" width="14" height="92" rx="3" fill="var(--pencil-bark-dark)" stroke="var(--pencil-ink)" stroke-width="1.6"/>
+              <circle cx="115" cy="144" r="34" fill="var(--pencil-foliage-light)" stroke="var(--pencil-ink)" stroke-width="1.8"/>
+              <circle cx="115" cy="144" r="34" fill="url(#pencil-hatch)"/>
+
+              <!-- Right Forest Trees -->
+              <rect x="640" y="130" width="22" height="130" rx="4" fill="var(--pencil-bark)" stroke="var(--pencil-ink)" stroke-width="1.8"/>
+              <circle cx="651" cy="112" r="46" fill="var(--pencil-foliage-deep)" stroke="var(--pencil-ink)" stroke-width="1.8"/>
+              <circle cx="622" cy="130" r="28" fill="var(--pencil-foliage-light)" stroke="var(--pencil-ink)" stroke-width="1.6"/>
+
+              <!-- Forest Path & Ground -->
+              <path d="M-10,248 Q360,225 730,248 L730,340 L-10,340 Z" fill="url(#ground-grad)" stroke="var(--pencil-ink)" stroke-width="1.6"/>
+              <path d="M110,340 Q270,275 370,272 T610,340 Z" fill="var(--pencil-ground)" fill-opacity="0.8"/>
+
+              <!-- Wild Lily Flowers (Theme tribute to 《秋千上的婚禮》) -->
+              <g transform="translate(88, 282)">
+                <path d="M0,25 Q-4,10 0,0" stroke="var(--pencil-foliage-deep)" stroke-width="2.2" fill="none"/>
+                <path d="M0,0 C-10,-8 -14,4 -2,6 C-8,12 4,14 2,5 C12,10 14,-2 2,-1 C8,-10 -2,-12 0,0 Z" fill="var(--pencil-lily-petal)" stroke="var(--pencil-ink)" stroke-width="1.3"/>
+                <circle cx="0" cy="1" r="2.6" fill="var(--pencil-lily-center)"/>
+              </g>
+              <g transform="translate(615, 276) scale(0.9)">
+                <path d="M0,25 Q4,10 0,0" stroke="var(--pencil-foliage-deep)" stroke-width="2.2" fill="none"/>
+                <path d="M0,0 C-10,-8 -14,4 -2,6 C-8,12 4,14 2,5 C12,10 14,-2 2,-1 C8,-10 -2,-12 0,0 Z" fill="var(--pencil-lily-petal)" stroke="var(--pencil-ink)" stroke-width="1.3"/>
+                <circle cx="0" cy="1" r="2.6" fill="var(--pencil-lily-center)"/>
+              </g>
+            </g>
+
+            <!-- BATTLE MODE GROUP -->
+            <g id="svg-battle-layer">
+              <!-- Ceremonial Ruikai Swing silhouette on Victory or subtle background decoration -->
+              <g id="svg-victory-swing" style="display: none;" filter="url(#pencil-sketch)">
+                <line x1="300" y1="68" x2="270" y2="255" stroke="var(--pencil-bark-dark)" stroke-width="6" stroke-linecap="round"/>
+                <line x1="420" y1="68" x2="450" y2="255" stroke="var(--pencil-bark-dark)" stroke-width="6" stroke-linecap="round"/>
+                <line x1="290" y1="68" x2="430" y2="68" stroke="var(--pencil-bark)" stroke-width="7" stroke-linecap="round"/>
+                <line x1="336" y1="70" x2="336" y2="205" stroke="var(--pencil-gold)" stroke-width="2.5"/>
+                <line x1="384" y1="70" x2="384" y2="205" stroke="var(--pencil-gold)" stroke-width="2.5"/>
+                <rect x="326" y="203" width="68" height="10" rx="4" fill="var(--pencil-bark)" stroke="var(--pencil-ink)" stroke-width="1.6"/>
+                <!-- Lily garland -->
+                <circle cx="336" cy="120" r="6" fill="var(--pencil-lily-petal)" stroke="var(--pencil-ink)" stroke-width="1.2"/>
+                <circle cx="384" cy="120" r="6" fill="var(--pencil-lily-petal)" stroke="var(--pencil-ink)" stroke-width="1.2"/>
+              </g>
+
+              <!-- MAGE HERO (Left) -->
+              <g id="svg-mage" transform="translate(158, 175)" filter="url(#pencil-sketch)">
+                <g class="anim-float" id="svg-mage-anim">
+                  <!-- Shadow -->
+                  <ellipse cx="24" cy="112" rx="40" ry="10" fill="var(--pencil-ink)" fill-opacity="0.16"/>
+                  <!-- Cloak -->
+                  <path d="M-8,104 L10,32 L40,32 L58,104 Q24,114 -8,104 Z" fill="var(--pencil-mage-cloak)" stroke="var(--pencil-ink)" stroke-width="2.2"/>
+                  <path d="M-8,104 L10,32 L40,32 L58,104 Q24,114 -8,104 Z" fill="url(#pencil-hatch)"/>
+                  <!-- Cloak gold trim & scarf -->
+                  <path d="M6,42 Q25,52 44,42 L48,54 Q25,62 2,54 Z" fill="var(--pencil-mage-trim)" stroke="var(--pencil-ink)" stroke-width="1.8"/>
+                  <!-- Face -->
+                  <circle cx="25" cy="20" r="20" fill="var(--pencil-skin)" stroke="var(--pencil-ink)" stroke-width="2"/>
+                  <!-- Rosy cheeks & eyes -->
+                  <circle cx="17" cy="24" r="3.5" fill="var(--pencil-cheek)" fill-opacity="0.7"/>
+                  <circle cx="35" cy="24" r="3.5" fill="var(--pencil-cheek)" fill-opacity="0.7"/>
+                  <circle cx="20" cy="18" r="2.4" fill="var(--pencil-ink)"/>
+                  <circle cx="32" cy="18" r="2.4" fill="var(--pencil-ink)"/>
+                  <path d="M22,26 Q26,30 30,26" fill="none" stroke="var(--pencil-ink)" stroke-width="1.8" stroke-linecap="round"/>
+                  <!-- Pointed Wizard Hat + Lily Pin -->
+                  <path d="M-6,10 Q25,0 56,10 Q38,17 25,16 Q12,17 -6,10 Z" fill="var(--pencil-mage-cloak)" stroke="var(--pencil-ink)" stroke-width="2"/>
+                  <path d="M6,8 L24,-34 L44,8 Z" fill="var(--pencil-mage-cloak)" stroke="var(--pencil-ink)" stroke-width="2"/>
+                  <path d="M12,-4 Q26,-2 38,-4" stroke="var(--pencil-mage-trim)" stroke-width="4" fill="none"/>
+                  <!-- Lily emblem on hat -->
+                  <circle cx="14" cy="4" r="5.5" fill="var(--pencil-lily-petal)" stroke="var(--pencil-ink)" stroke-width="1.3"/>
+                  <circle cx="14" cy="4" r="2" fill="var(--pencil-lily-center)"/>
+                  <!-- Wooden Wand & Crystal -->
+                  <line x1="48" y1="68" x2="86" y2="26" stroke="var(--pencil-bark-dark)" stroke-width="4.5" stroke-linecap="round"/>
+                  <polygon points="88,12 96,24 88,34 80,24" fill="var(--pencil-crystal)" stroke="var(--pencil-ink)" stroke-width="1.8"/>
+                  <circle cx="88" cy="23" r="14" fill="var(--pencil-crystal-glow)" fill-opacity="0.45"/>
+                </g>
+              </g>
+
+              <!-- MONSTER CONTAINER (Right) -->
+              <g id="svg-monster-wrap" transform="translate(455, 165)" filter="url(#pencil-sketch)">
+                <g class="anim-float" id="svg-monster-anim">
+                  <!-- Monster 1: 野狼 (Forest Wolf) -->
+                  <g id="monster-art-0">
+                    <ellipse cx="45" cy="120" rx="58" ry="12" fill="var(--pencil-ink)" fill-opacity="0.16"/>
+                    <!-- Tail -->
+                    <path d="M88,78 Q128,48 118,92 Q105,104 82,92 Z" fill="var(--wolf-fur)" stroke="var(--pencil-ink)" stroke-width="2"/>
+                    <!-- Body -->
+                    <ellipse cx="52" cy="78" rx="44" ry="30" fill="var(--wolf-fur)" stroke="var(--pencil-ink)" stroke-width="2.2"/>
+                    <ellipse cx="52" cy="78" rx="44" ry="30" fill="url(#pencil-hatch)"/>
+                    <!-- Chest fluff -->
+                    <path d="M14,68 Q28,96 48,88 Q36,64 14,68 Z" fill="var(--wolf-fur-light)" stroke="var(--pencil-ink)" stroke-width="1.6"/>
+                    <!-- Legs -->
+                    <rect x="20" y="96" width="12" height="24" rx="5" fill="var(--wolf-fur)" stroke="var(--pencil-ink)" stroke-width="2"/>
+                    <rect x="64" y="96" width="12" height="24" rx="5" fill="var(--wolf-fur)" stroke="var(--pencil-ink)" stroke-width="2"/>
+                    <!-- Head & Ears -->
+                    <polygon points="2,24 12,-4 26,20" fill="var(--wolf-fur)" stroke="var(--pencil-ink)" stroke-width="2"/>
+                    <polygon points="28,18 42,-8 50,22" fill="var(--wolf-fur)" stroke="var(--pencil-ink)" stroke-width="2"/>
+                    <ellipse cx="22" cy="42" rx="28" ry="22" fill="var(--wolf-fur)" stroke="var(--pencil-ink)" stroke-width="2.2"/>
+                    <!-- Snout & Fangs -->
+                    <path d="M-2,44 L-18,48 L-4,58 L14,56 Z" fill="var(--wolf-fur-light)" stroke="var(--pencil-ink)" stroke-width="1.8"/>
+                    <circle cx="-15" cy="47" r="4" fill="var(--pencil-ink)"/>
+                    <polygon points="-8,54 -4,61 0,54" fill="var(--pencil-lily-petal)" stroke="var(--pencil-ink)" stroke-width="1"/>
+                    <!-- Fierce Amber Eye -->
+                    <ellipse cx="10" cy="36" rx="5" ry="3.8" fill="var(--wolf-eye)" stroke="var(--pencil-ink)" stroke-width="1.4"/>
+                    <circle cx="9" cy="36" r="1.8" fill="var(--pencil-ink)"/>
+                  </g>
+
+                  <!-- Monster 2: 毒蠍 (Venom Scorpion) -->
+                  <g id="monster-art-1" style="display: none;">
+                    <ellipse cx="48" cy="122" rx="60" ry="12" fill="var(--pencil-ink)" fill-opacity="0.16"/>
+                    <!-- Curved Stinger Tail -->
+                    <path d="M72,82 Q118,52 104,14 Q92,-6 74,10" fill="none" stroke="var(--scorpion-shell)" stroke-width="14" stroke-linecap="round"/>
+                    <path d="M72,82 Q118,52 104,14 Q92,-6 74,10" fill="none" stroke="var(--pencil-ink)" stroke-width="2"/>
+                    <polygon points="74,10 56,16 70,24" fill="var(--scorpion-venom)" stroke="var(--pencil-ink)" stroke-width="1.8"/>
+                    <circle cx="62" cy="18" r="7" fill="var(--scorpion-venom)" fill-opacity="0.45"/>
+                    <!-- Legs -->
+                    <path d="M26,95 L10,118 M42,98 L34,120 M58,98 L56,120 M72,94 L82,118" stroke="var(--scorpion-dark)" stroke-width="4.5" stroke-linecap="round"/>
+                    <!-- Segmented Body -->
+                    <ellipse cx="46" cy="84" rx="40" ry="24" fill="var(--scorpion-shell)" stroke="var(--pencil-ink)" stroke-width="2.2"/>
+                    <ellipse cx="46" cy="84" rx="40" ry="24" fill="url(#pencil-hatch)"/>
+                    <path d="M30,62 Q35,84 30,106 M50,60 Q55,84 50,108" fill="none" stroke="var(--scorpion-dark)" stroke-width="2"/>
+                    <!-- Twin Pincers -->
+                    <path d="M12,74 Q-18,56 -24,38 C-32,26 -16,20 -12,32 C-8,22 4,28 -4,42 Z" fill="var(--scorpion-shell)" stroke="var(--pencil-ink)" stroke-width="2"/>
+                    <path d="M24,64 Q4,42 -4,28 C-10,18 4,14 8,24 C12,16 22,22 14,34 Z" fill="var(--scorpion-dark)" stroke="var(--pencil-ink)" stroke-width="2"/>
+                    <!-- Glowing Eyes -->
+                    <circle cx="18" cy="76" r="4" fill="var(--scorpion-venom)" stroke="var(--pencil-ink)" stroke-width="1.3"/>
+                    <circle cx="28" cy="74" r="3.5" fill="var(--scorpion-venom)" stroke="var(--pencil-ink)" stroke-width="1.3"/>
+                  </g>
+
+                  <!-- Monster 3: 惡鬼 (Mist Demon) -->
+                  <g id="monster-art-2" style="display: none;">
+                    <ellipse cx="46" cy="124" rx="46" ry="10" fill="var(--pencil-ink)" fill-opacity="0.16"/>
+                    <!-- Spirit Wisps -->
+                    <circle cx="-10" cy="40" r="10" fill="var(--demon-mist)" fill-opacity="0.65"/>
+                    <circle cx="96" cy="52" r="12" fill="var(--demon-mist)" fill-opacity="0.65"/>
+                    <!-- Floating Cloak Body -->
+                    <path d="M12,108 Q6,50 44,32 Q82,50 78,108 L62,96 L46,112 L30,96 Z" fill="var(--demon-body)" stroke="var(--pencil-ink)" stroke-width="2.2"/>
+                    <path d="M12,108 Q6,50 44,32 Q82,50 78,108 L62,96 L46,112 L30,96 Z" fill="url(#pencil-hatch)"/>
+                    <!-- Horns -->
+                    <path d="M22,36 Q8,12 18,0 Q26,16 32,32 Z" fill="var(--demon-horn)" stroke="var(--pencil-ink)" stroke-width="2"/>
+                    <path d="M64,36 Q78,12 68,0 Q60,16 54,32 Z" fill="var(--demon-horn)" stroke="var(--pencil-ink)" stroke-width="2"/>
+                    <!-- Face & Mischievous Grin -->
+                    <circle cx="32" cy="56" r="5" fill="var(--pencil-gold-bright)" stroke="var(--pencil-ink)" stroke-width="1.4"/>
+                    <circle cx="56" cy="56" r="5" fill="var(--pencil-gold-bright)" stroke="var(--pencil-ink)" stroke-width="1.4"/>
+                    <path d="M26,74 Q44,88 62,74 Q44,80 26,74 Z" fill="var(--pencil-lily-petal)" stroke="var(--pencil-ink)" stroke-width="1.6"/>
+                  </g>
+
+                  <!-- Monster 4: 巨龍 (Ancient Dragon) -->
+                  <g id="monster-art-3" style="display: none;">
+                    <ellipse cx="50" cy="126" rx="64" ry="12" fill="var(--pencil-ink)" fill-opacity="0.18"/>
+                    <!-- Wings -->
+                    <path d="M46,56 L96,4 L118,46 L86,62 L106,82 L58,78 Z" fill="var(--dragon-wing)" stroke="var(--pencil-ink)" stroke-width="2"/>
+                    <path d="M46,56 L96,4 L118,46 L86,62 L106,82 L58,78 Z" fill="url(#pencil-hatch)"/>
+                    <!-- Tail -->
+                    <path d="M74,98 Q120,108 128,80 L118,74 Q112,92 78,86 Z" fill="var(--dragon-scale)" stroke="var(--pencil-ink)" stroke-width="2"/>
+                    <!-- Body -->
+                    <ellipse cx="48" cy="84" rx="38" ry="30" fill="var(--dragon-scale)" stroke="var(--pencil-ink)" stroke-width="2.2"/>
+                    <ellipse cx="40" cy="90" rx="22" ry="20" fill="var(--dragon-belly)" stroke="var(--pencil-ink)" stroke-width="1.6"/>
+                    <!-- Neck & Head -->
+                    <path d="M26,64 Q10,36 22,18 L44,24 Q38,44 46,64 Z" fill="var(--dragon-scale)" stroke="var(--pencil-ink)" stroke-width="2"/>
+                    <path d="M-10,22 L28,10 L42,30 L4,40 Z" fill="var(--dragon-scale)" stroke="var(--pencil-ink)" stroke-width="2.2"/>
+                    <!-- Horns & Flame -->
+                    <polygon points="24,12 36,-8 40,14" fill="var(--demon-horn)" stroke="var(--pencil-ink)" stroke-width="1.8"/>
+                    <circle cx="14" cy="22" r="4" fill="var(--pencil-gold-bright)" stroke="var(--pencil-ink)" stroke-width="1.4"/>
+                    <path d="M-12,32 Q-28,28 -34,36 Q-22,42 -10,36 Z" fill="var(--pencil-gold)" fill-opacity="0.8"/>
+                  </g>
+
+                  <!-- Monster 5: 魔王 (Shadow Demon King) -->
+                  <g id="monster-art-4" style="display: none;">
+                    <ellipse cx="48" cy="128" rx="64" ry="13" fill="var(--pencil-ink)" fill-opacity="0.2"/>
+                    <!-- Crimson Aura -->
+                    <circle cx="48" cy="60" r="64" fill="var(--boss-aura)" fill-opacity="0.16"/>
+                    <!-- Royal Cape -->
+                    <path d="M-6,120 L14,34 L82,34 L104,120 Q48,130 -6,120 Z" fill="var(--boss-cloak)" stroke="var(--pencil-ink)" stroke-width="2.4"/>
+                    <path d="M-6,120 L14,34 L82,34 L104,120 Q48,130 -6,120 Z" fill="url(#pencil-hatch)"/>
+                    <!-- Armor Chest -->
+                    <path d="M20,42 L76,42 L68,104 L28,104 Z" fill="var(--boss-armor)" stroke="var(--pencil-ink)" stroke-width="2"/>
+                    <!-- Shoulders -->
+                    <path d="M4,46 Q18,22 36,42 Z" fill="var(--boss-armor)" stroke="var(--pencil-ink)" stroke-width="2"/>
+                    <path d="M92,46 Q78,22 60,42 Z" fill="var(--boss-armor)" stroke="var(--pencil-ink)" stroke-width="2"/>
+                    <!-- Head & Crown -->
+                    <circle cx="48" cy="24" r="20" fill="var(--boss-cloak)" stroke="var(--pencil-ink)" stroke-width="2.2"/>
+                    <polygon points="28,12 34,-12 48,4 62,-12 68,12" fill="var(--boss-crown)" stroke="var(--pencil-ink)" stroke-width="2"/>
+                    <!-- Glowing Eyes -->
+                    <ellipse cx="40" cy="24" rx="4.5" ry="3" fill="var(--boss-aura)"/>
+                    <ellipse cx="56" cy="24" rx="4.5" ry="3" fill="var(--boss-aura)"/>
+                    <!-- Scepter -->
+                    <line x1="-10" y1="118" x2="-4" y2="20" stroke="var(--pencil-bark-dark)" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="-4" cy="14" r="11" fill="var(--boss-crown)" stroke="var(--pencil-ink)" stroke-width="2"/>
+                    <circle cx="-4" cy="14" r="5" fill="var(--boss-aura)"/>
+                  </g>
+                </g>
+              </g>
+
+              <!-- Spell Impact Burst FX -->
+              <g id="svg-spell-fx" class="spell-fx" transform="translate(495, 225)">
+                <polygon points="0,-38 10,-12 38,-12 16,6 24,34 0,16 -24,34 -16,6 -38,-12 -10,-12" fill="var(--pencil-sun)" stroke="var(--pencil-crystal)" stroke-width="3"/>
+              </g>
+              <g id="svg-hurt-fx" class="spell-fx" transform="translate(185, 225)">
+                <polygon points="0,-32 9,-10 32,-10 14,6 20,30 0,14 -20,30 -14,6 -32,-10 -9,-10" fill="var(--pencil-potion-light)" stroke="var(--error)" stroke-width="3"/>
+              </g>
+            </g>
+
+            <!-- SHOP MODE GROUP (Forest Magic Shop) -->
+            <g id="svg-shop-layer" style="display: none;" filter="url(#pencil-sketch)">
+              <!-- Wooden Stall -->
+              <rect x="175" y="100" width="370" height="190" rx="8" fill="var(--shop-wood-light)" stroke="var(--pencil-ink)" stroke-width="2.4"/>
+              <rect x="175" y="100" width="370" height="190" rx="8" fill="url(#pencil-hatch)"/>
+              <!-- Shop Counter Window -->
+              <rect x="205" y="128" width="310" height="92" rx="6" fill="var(--pencil-bark-dark)" stroke="var(--pencil-ink)" stroke-width="2"/>
+              <!-- Awning Stripes -->
+              <path d="M160,104 L185,62 L535,62 L560,104 Z" fill="var(--shop-awning-a)" stroke="var(--pencil-ink)" stroke-width="2.2"/>
+              <path d="M230,104 L245,62 L295,62 L290,104 Z" fill="var(--shop-awning-b)"/>
+              <path d="M345,104 L350,62 L400,62 L405,104 Z" fill="var(--shop-awning-b)"/>
+              <path d="M460,104 L455,62 L505,62 L520,104 Z" fill="var(--shop-awning-b)"/>
+              <!-- Friendly Owl Shopkeeper -->
+              <g transform="translate(360, 178)">
+                <ellipse cx="0" cy="14" rx="28" ry="30" fill="var(--shop-owl)" stroke="var(--pencil-ink)" stroke-width="2"/>
+                <ellipse cx="0" cy="22" rx="18" ry="20" fill="var(--shop-owl-chest)"/>
+                <circle cx="-10" cy="4" r="9" fill="var(--pencil-lily-petal)" stroke="var(--pencil-ink)" stroke-width="1.8"/>
+                <circle cx="10" cy="4" r="9" fill="var(--pencil-lily-petal)" stroke="var(--pencil-ink)" stroke-width="1.8"/>
+                <circle cx="-10" cy="4" r="3.5" fill="var(--pencil-ink)"/>
+                <circle cx="10" cy="4" r="3.5" fill="var(--pencil-ink)"/>
+                <polygon points="-4,10 4,10 0,18" fill="var(--pencil-gold)"/>
+              </g>
+              <!-- Counter Shelf & Shop Items -->
+              <rect x="190" y="216" width="340" height="16" rx="4" fill="var(--shop-wood)" stroke="var(--pencil-ink)" stroke-width="2"/>
+              <!-- Potion bottle on counter -->
+              <g transform="translate(245, 188)">
+                <rect x="-4" y="-8" width="8" height="8" rx="2" fill="var(--pencil-bark)"/>
+                <circle cx="0" cy="10" r="13" fill="var(--pencil-potion)" stroke="var(--pencil-ink)" stroke-width="1.8"/>
+                <circle cx="-4" cy="6" r="3.5" fill="var(--pencil-potion-light)"/>
+              </g>
+              <!-- Attack Crystal on counter -->
+              <g transform="translate(435, 186)">
+                <polygon points="0,-14 11,4 0,18 -11,4" fill="var(--pencil-crystal)" stroke="var(--pencil-ink)" stroke-width="1.8"/>
+                <polygon points="0,-14 5,4 0,18" fill="var(--pencil-crystal-glow)" fill-opacity="0.5"/>
+              </g>
+              <!-- Revival Charm on counter -->
+              <g transform="translate(485, 188)">
+                <rect x="-10" y="-12" width="20" height="26" rx="3" fill="var(--pencil-charm-light)" stroke="var(--pencil-ink)" stroke-width="1.8"/>
+                <circle cx="0" cy="1" r="5" fill="var(--pencil-charm)"/>
+              </g>
+              <!-- Wooden Signboard -->
+              <rect x="275" y="244" width="170" height="32" rx="6" fill="var(--tertiary-container)" stroke="var(--pencil-ink)" stroke-width="1.8"/>
+            </g>
+          </svg>
+
+          <!-- Floating Damage / Heal Popups -->
+          <div class="float-popup is-dmg-monster" id="popup-monster-dmg">-25</div>
+          <div class="float-popup is-dmg-player" id="popup-player-dmg">-15 HP</div>
+          <div class="float-popup is-heal-player" id="popup-player-heal">+35 HP</div>
+        </div>
+
+        <!-- Combatant HP Bars (shown during Battle) -->
+        <div class="combat-bars" id="combat-bars">
+          <div class="combatant-box">
+            <div class="combatant-top">
+              <span>見習魔法師（你）</span>
+              <span class="combatant-hp-num" id="stage-player-hp">100 / 100 HP</span>
+            </div>
+            <div class="hp-track">
+              <div class="hp-fill" id="stage-player-bar" style="width: 100%;"></div>
+            </div>
+          </div>
+
+          <div class="combatant-box">
+            <div class="combatant-top">
+              <span id="stage-monster-name">第 1 關：森林野狼</span>
+              <span class="combatant-hp-num" id="stage-monster-hp">50 / 50 HP</span>
+            </div>
+            <div class="hp-track">
+              <div class="hp-fill monster-hp-fill" id="stage-monster-bar" style="width: 100%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Combat Log / Story Narration Strip -->
+        <div class="combat-log-strip" id="combat-log-strip" aria-live="polite">
+          森林野狼擋住了去路！回答正確的《秋千上的婚禮》題目來施展魔法吧！
+        </div>
+      </section>
+
+      <!-- Right: Question / Shop / Settlement Interaction Card -->
+      <section class="card action-card" id="action-panel" aria-live="polite">
+        <!-- Dynamically populated by JavaScript -->
+      </section>
+    </main>
+
+    <footer class="source-footer">
+      <span>題庫來源：《秋千上的婚禮》國小三年級國語課文與閱讀延伸題庫（共 40 題）</span>
+      <span>操作提示：可用滑鼠點擊或鍵盤 1–4 選擇答案，Enter 繼續</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. SOURCE DATA: 《秋千上的婚禮》 40 Questions (100% Grounded in User Source)
+    //    Each item's options[0] is the canonical source answer; options are
+    //    shuffled at render time while matching by exact answer text.
+    // =========================================================================
+    const QUESTION_BANK = [
+      { id: 1, tag: `文體與單元`, q: `《秋千上的婚禮》一課屬於哪一種文體？`, ans: `記敘文`, options: [`記敘文`, `說明文`, `議論文`, `應用文`] },
+      { id: 2, tag: `文體與單元`, q: `《秋千上的婚禮》收錄於國語課本哪一個單元？`, ans: `美好的祝福`, options: [`美好的祝福`, `溫馨的家園`, `大自然的美妙`, `探索與發現`] },
+      { id: 3, tag: `文化習俗`, q: `本課主要介紹臺灣哪一個原住民族的傳統婚禮？`, ans: `魯凱族`, options: [`魯凱族`, `阿美族`, `泰雅族`, `布農族`] },
+      { id: 4, tag: `課文內容`, q: `作者為什麼會去參加這場原住民婚禮？`, ans: `新娘是表姐的同事，邀請作者一家做客`, options: [`新娘是表姐的同事，邀請作者一家做客`, `新郎是作者的學校老師`, `作者一家人住在部落裡面`, `作者受邀去婚禮上表演唱歌`] },
+      { id: 5, tag: `修辭與寫作`, q: `課文開頭「盪得好高哇！」運用了什麼修辭與開場技巧？`, ans: `感嘆修辭與聲音高潮開頭`, options: [`感嘆修辭與聲音高潮開頭`, `設問修辭與時間開頭`, `擬人修辭與地點開頭`, `誇張修辭與人物開頭`] },
+      { id: 6, tag: `課文內容`, q: `在魯凱族的傳統婚禮中，站在秋千上的人是誰？`, ans: `新娘`, options: [`新娘`, `新郎`, `表姐`, `伴娘`] },
+      { id: 7, tag: `課文內容`, q: `婚禮上負責一次次來回拉動搖盪秋千的人是誰？`, ans: `新郎`, options: [`新郎`, `主婚人`, `表姐`, `部落長老`] },
+      { id: 8, tag: `文化習俗`, q: `魯凱族婚禮中，秋千盪得越高象徵新娘具有什麼特質？`, ans: `越勇敢`, options: [`越勇敢`, `越富有`, `越聰明`, `越美麗`] },
+      { id: 9, tag: `課文內容`, q: `課文中提到，新娘頭上戴著什麼花朵做成的頭飾？`, ans: `百合花`, options: [`百合花`, `玫瑰花`, `菊花`, `蘭花`] },
+      { id: 10, tag: `修辭與寫作`, q: `課文中用什麼狀聲詞來形容新娘身上飾品發出的聲音？`, ans: `叮叮噹噹`, options: [`叮叮噹噹`, `嘻嘻哈哈`, `淅淅瀝瀝`, `嘰嘰喳喳`] },
+      { id: 11, tag: `修辭與寫作`, q: `「飾品和百合花頭飾，叮叮噹噹的，好像為她的美麗歡呼。」這句話運用了什麼修辭？`, ans: `擬人法與聽覺摹寫`, options: [`擬人法與聽覺摹寫`, `頂真法與視覺摹寫`, `映襯法與嗅覺摹寫`, `排比法與觸覺摹寫`] },
+      { id: 12, tag: `課文內容`, q: `課文中用什麼事物來形容勇敢新娘臉上的笑容？`, ans: `花朵`, options: [`花朵`, `星星`, `太陽`, `彩虹`] },
+      { id: 13, tag: `修辭與寫作`, q: `「勇敢的新娘聽到大家的祝福，臉上的笑容就像花朵一樣美麗。」這句話使用了什麼修辭？`, ans: `譬喻法`, options: [`譬喻法`, `誇飾法`, `設問法`, `引用法`] },
+      { id: 14, tag: `文化習俗`, q: `盪秋千活動結束後，新人接下來先進行哪一項儀式？`, ans: `喝連杯酒`, options: [`喝連杯酒`, `藏新娘`, `跳團體舞`, `切蛋糕`] },
+      { id: 15, tag: `文化習俗`, q: `魯凱族的「連杯酒」是用什麼材質雕刻成並排的雙人酒杯？`, ans: `一整塊木材`, options: [`一整塊木材`, `竹筒`, `陶瓷`, `金屬`] },
+      { id: 16, tag: `文化習俗`, q: `新郎與新娘共喝「連杯酒」象徵什麼意涵？`, ans: `永結同心、相敬如賓`, options: [`永結同心、相敬如賓`, `步步高升、財源廣進`, `勇敢堅強、百折不撓`, `長命百歲、身體健康`] },
+      { id: 17, tag: `課文內容`, q: `新人喝完連杯酒之後，接著對現場親友做什麼事？`, ans: `向親友一一敬酒`, options: [`向親友一一敬酒`, `開始發送喜糖`, `送親友離開會場`, `請親友上臺演講`] },
+      { id: 18, tag: `字詞理解`, q: `課文中「向親友一一敬酒」的「一一」可以替換為哪一個詞語？`, ans: `一個接一個`, options: [`一個接一個`, `一心一意`, `一清二楚`, `一朝一夕`] },
+      { id: 19, tag: `課文內容`, q: `新人敬酒完畢後，現場接著展開什麼熱鬧的活動？`, ans: `歌舞活動`, options: [`歌舞活動`, `賽跑比賽`, `射箭競賽`, `烤肉晚會`] },
+      { id: 20, tag: `課文內容`, q: `婚禮歡慶到一半時，現場有人忽然大喊什麼話？`, ans: `新娘不見了`, options: [`新娘不見了`, `新郎跑走了`, `下大雨了`, `婚禮結束了`] },
+      { id: 21, tag: `文化習俗`, q: `女方親屬趁大家不注意把新娘藏在部落裡，這是魯凱族的什麼習俗？`, ans: `藏新娘`, options: [`藏新娘`, `跑馬燈`, `搶新娘`, `考新郎`] },
+      { id: 22, tag: `文化習俗`, q: `魯凱族安排「藏新娘」這項傳統習俗，目的是希望新郎學會什麼？`, ans: `更珍惜新娘`, options: [`更珍惜新娘`, `展現跑步速度`, `學習認識部落`, `考驗觀察能力`] },
+      { id: 23, tag: `文化習俗`, q: `課文中指出，整場秋千婚禮充分表現出魯凱族人怎樣的傳統精神？`, ans: `愛家、互助`, options: [`愛家、互助`, `勤勞、節儉`, `忠誠、勇敢`, `謙虛、禮貌`] },
+      { id: 24, tag: `課文內容`, q: `這場充滿歡樂與熱鬧氣氛的魯凱族婚禮一直進行到什麼時候？`, ans: `深夜`, options: [`深夜`, `中午`, `傍晚`, `隔天清晨`] },
+      { id: 25, tag: `字詞理解`, q: `課文結尾寫道「歡樂的婚禮，才畫上美麗的句點」，意思是？`, ans: `婚禮圓滿地結束`, options: [`婚禮圓滿地結束`, `在地上畫了一個圓圈`, `新娘寫完了日記`, `婚禮剛好開始`] },
+      { id: 26, tag: `修辭與寫作`, q: `課文結尾用「畫上美麗的句點」來形容活動結束，使用了什麼修辭手法？`, ans: `轉化法`, options: [`轉化法`, `設問法`, `倒裝法`, `對偶法`] },
+      { id: 27, tag: `文章架構`, q: `《秋千上的婚禮》全課文章共分為幾個自然段？`, ans: `六個`, options: [`六個`, `三個`, `四個`, `五個`] },
+      { id: 28, tag: `文章架構`, q: `若將全課依據內容架構進行歸納，可以整理成幾個意義段？`, ans: `三個`, options: [`三個`, `兩個`, `四個`, `五個`] },
+      { id: 29, tag: `修辭與寫作`, q: `課文從看到新娘盪秋千一直描寫到婚禮結束，整體採用什麼敘事順序？`, ans: `順敘法`, options: [`順敘法`, `倒敘法`, `插敘法`, `補敘法`] },
+      { id: 30, tag: `修辭與寫作`, q: `課文在第三段前半補充說明作者參加婚禮的原因與背景，使用了什麼手法？`, ans: `插敘法`, options: [`插敘法`, `倒敘法`, `順敘法`, `擬人法`] },
+      { id: 31, tag: `生字注音`, q: `生字「婚」字的正確韻母是什麼？`, ans: `ㄣ`, options: [`ㄣ`, `ㄥ`, `ㄢ`, `ㄤ`] },
+      { id: 32, tag: `生字注音`, q: `生字「飾」字的正確聲母與發音方式是什麼？`, ans: `翹舌音 ㄕ`, options: [`翹舌音 ㄕ`, `平舌音 ㄙ`, `唇音 ㄅ`, `齒音 ㄗ`] },
+      { id: 33, tag: `生字注音`, q: `「參加」的「參」字在課文中的正確注音是什麼？`, ans: `ㄙㄢ`, options: [`ㄙㄢ`, `ㄕㄢ`, `ㄙㄢˋ`, `ㄘㄢ`] },
+      { id: 34, tag: `生字注音`, q: `「藏新娘」中的「藏」字，正確讀音是什麼？`, ans: `ㄗㄤˊ`, options: [`ㄗㄤˊ`, `ㄘㄤˊ`, `ㄗㄤ`, `ㄗㄤˋ`] },
+      { id: 35, tag: `生字字形`, q: `書寫生字「敬」時，左上角的部件正確寫法是什麼？`, ans: `卝`, options: [`卝`, `艹`, `竹`, `⺮`] },
+      { id: 36, tag: `生字字形`, q: `書寫生字「郎」時，左半邊的部件不可錯誤寫成什麼字？`, ans: `良`, options: [`良`, `阝`, `艮`, `邑`] },
+      { id: 37, tag: `句型練習`, q: `「新人先喝連杯酒，再向親友一一敬酒。」這句話屬於什麼句型？`, ans: `承接複句`, options: [`承接複句`, `因果複句`, `轉折複句`, `遞進複句`] },
+      { id: 38, tag: `字詞理解`, q: `課本「字詞理解」中，「新奇」一詞的意思是什麼？`, ans: `新鮮奇特`, options: [`新鮮奇特`, `奇怪無趣`, `歷史悠久`, `昂貴稀有`] },
+      { id: 39, tag: `閱讀延伸`, q: `國語習作「閱讀小達人」收錄了唐代詩人王建的哪一首古詩？`, ans: `《新嫁娘》`, options: [`《新嫁娘》`, `《遊子吟》`, `《靜夜思》`, `《憫農詩》`] },
+      { id: 40, tag: `閱讀延伸`, q: `古詩《新嫁娘》中「未諳姑食性」的「姑」，是指新娘的哪一位親人？`, ans: `婆婆`, options: [`婆婆`, `姑姑`, `媽媽`, `姊姊`] }
+    ];
+
+    const MONSTERS = [
+      { id: 0, name: `野狼`, fullName: `森林野狼`, scene: `第 1 關・迷霧森林入口`, maxHp: 50, atk: 15, bonusGold: 15, intro: `森林野狼擋住了去路！回答正確的《秋千上的婚禮》題目來施展魔法吧！` },
+      { id: 1, name: `毒蠍`, fullName: `秘境毒蠍`, scene: `第 2 關・蕨草幽谷`, maxHp: 75, atk: 18, bonusGold: 20, intro: `秘境毒蠍揮舞著雙鉗現身！小心牠的毒針，答對題目擊退牠！` },
+      { id: 2, name: `惡鬼`, fullName: `迷霧惡鬼`, scene: `第 3 關・古樹迷霧區`, maxHp: 100, atk: 20, bonusGold: 25, intro: `迷霧惡鬼從樹影間浮現！冷靜思考課文細節，別被干擾了！` },
+      { id: 3, name: `巨龍`, fullName: `深林巨龍`, scene: `第 4 關・翡翠峽谷`, maxHp: 125, atk: 22, bonusGold: 30, intro: `深林巨龍展開雙翼！運用累積的攻擊水晶與知識全力迎戰吧！` },
+      { id: 4, name: `魔王`, fullName: `暗影魔王`, scene: `第 5 關・最終魔王祭壇`, maxHp: 150, atk: 25, bonusGold: 50, intro: `最終頭目暗影魔王登場！擊敗牠就能完成《秋千上的婚禮》大冒險！` }
+    ];
+
+    const SHOP_ITEMS = {
+      potion: { id: `potion`, name: `回血藥水`, price: 30, desc: `放入冒險背包，戰鬥中隨時飲用可回復 35 HP。` },
+      crystal: { id: `crystal`, name: `攻擊水晶`, price: 45, desc: `永久提升魔法師攻擊力 +10，答對造成更高傷害！` },
+      revival: { id: `revival`, name: `復活符`, price: 60, desc: `護身符！當 HP 歸零時自動發動並回復 50 HP。` }
+    };
+
+    const BASE_HP = 100;
+    const BASE_ATK = 25;
+    const GOLD_PER_CORRECT = 20;
+    const POTION_HEAL = 35;
+    const REVIVE_HP = 50;
+
+    // =========================================================================
+    // 2. GAME STATE & PERSISTENCE
+    // =========================================================================
+    let audioCtx = null;
+
+    function createFreshState(keepRecord) {
+      const prevBest = keepRecord || { victories: 0, bestAccuracy: 0, maxStageCleared: 0 };
+      const shuffledIds = shuffleArray(QUESTION_BANK.map(function (q) { return q.id; }));
+      return {
+        phase: `battle`, // 'battle' | 'shop' | 'victory' | 'defeat'
+        stageIndex: 0,
+        hp: BASE_HP,
+        maxHp: BASE_HP,
+        atk: BASE_ATK,
+        crystals: 0,
+        gold: 20,
+        potions: 0,
+        revivals: 0,
+        monsterHp: MONSTERS[0].maxHp,
+        questionQueue: shuffledIds,
+        currentQuestionId: shuffledIds[0],
+        currentOptions: [],
+        answeredThisTurn: false,
+        lastTurnResult: null, // { correct, chosen, ans, msg, revived, monsterDefeated }
+        streak: 0,
+        answeredCount: 0,
+        correctCount: 0,
+        totalGoldEarned: 20,
+        mistakes: [],
+        soundOn: true,
+        logMessage: MONSTERS[0].intro,
+        bestRecord: prevBest
+      };
+    }
+
+    let state = createFreshState(null);
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function getQuestionById(id) {
+      for (let i = 0; i < QUESTION_BANK.length; i++) {
+        if (QUESTION_BANK[i].id === id) return QUESTION_BANK[i];
+      }
+      return QUESTION_BANK[0];
+    }
+
+    function prepareQuestionOptions(qId) {
+      const q = getQuestionById(qId);
+      state.currentOptions = shuffleArray(q.options);
+    }
+
+    async function saveGameState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(state);
+        } catch (err) {
+          // Ignore storage error gracefully
+        }
+      }
+    }
+
+    async function initApp() {
+      let restored = null;
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          restored = await window.notebookAppApi.getAppState();
+        } catch (err) {
+          restored = null;
+        }
+      }
+
+      if (restored && typeof restored === `object` && typeof restored.stageIndex === `number`) {
+        state = restored;
+        if (!Array.isArray(state.currentOptions) || state.currentOptions.length !== 4) {
+          prepareQuestionOptions(state.currentQuestionId || 1);
+        }
+        if (!state.bestRecord) {
+          state.bestRecord = { victories: 0, bestAccuracy: 0, maxStageCleared: 0 };
+        }
+      } else {
+        state = createFreshState(null);
+        prepareQuestionOptions(state.currentQuestionId);
+      }
+
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    // =========================================================================
+    // 3. GENTLE WEB AUDIO SYNTHESIS (Zero external audio files)
+    // =========================================================================
+    function playTone(type) {
+      if (!state.soundOn) return;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === `suspended`) {
+        audioCtx.resume().catch(function () {});
+      }
+
+      const now = audioCtx.currentTime;
+      if (type === `hit`) {
+        playNote(523.25, now, 0.09, `triangle`, 0.14);
+        playNote(659.25, now + 0.08, 0.14, `triangle`, 0.14);
+      } else if (type === `hurt`) {
+        playNote(220, now, 0.14, `sawtooth`, 0.08);
+        playNote(164.81, now + 0.1, 0.18, `sawtooth`, 0.08);
+      } else if (type === `heal` || type === `buy`) {
+        playNote(587.33, now, 0.08, `sine`, 0.12);
+        playNote(880, now + 0.08, 0.14, `sine`, 0.12);
+      } else if (type === `victory`) {
+        playNote(523.25, now, 0.12, `triangle`, 0.14);
+        playNote(659.25, now + 0.11, 0.12, `triangle`, 0.14);
+        playNote(783.99, now + 0.22, 0.12, `triangle`, 0.14);
+        playNote(1046.5, now + 0.34, 0.28, `triangle`, 0.16);
+      }
+    }
+
+    function playNote(freq, start, dur, wave, vol) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = wave;
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(vol, start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(start);
+      osc.stop(start + dur + 0.02);
+    }
+
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      if (state.soundOn) playTone(`buy`);
+      renderHeader();
+      saveGameState();
+    }
+
+    // =========================================================================
+    // 4. ANIMATION TRIGGERS
+    // =========================================================================
+    function triggerBattleFx(kind, text) {
+      const mageEl = document.getElementById(`svg-mage`);
+      const monEl = document.getElementById(`svg-monster-wrap`);
+      const spellFx = document.getElementById(`svg-spell-fx`);
+      const hurtFx = document.getElementById(`svg-hurt-fx`);
+      const popMon = document.getElementById(`popup-monster-dmg`);
+      const popPly = document.getElementById(`popup-player-dmg`);
+      const popHeal = document.getElementById(`popup-player-heal`);
+
+      if (kind === `attack`) {
+        restartClass(mageEl, `is-casting`);
+        restartClass(monEl, `is-hurt`);
+        restartClass(spellFx, `is-active`);
+        if (popMon) {
+          popMon.textContent = text;
+          restartClass(popMon, `is-popping`);
+        }
+      } else if (kind === `counter`) {
+        restartClass(monEl, `is-lunging`);
+        restartClass(mageEl, `is-hurt`);
+        restartClass(hurtFx, `is-active`);
+        if (popPly) {
+          popPly.textContent = text;
+          restartClass(popPly, `is-popping`);
+        }
+      } else if (kind === `heal`) {
+        if (popHeal) {
+          popHeal.textContent = text;
+          restartClass(popHeal, `is-popping`);
+        }
+      }
+    }
+
+    function restartClass(el, className) {
+      if (!el) return;
+      el.classList.remove(className);
+      void el.offsetWidth;
+      el.classList.add(className);
+    }
+
+    // =========================================================================
+    // 5. GAMEPLAY ACTIONS (Hoisted functions for inline HTML handlers)
+    // =========================================================================
+    function selectAnswer(chosenIndex) {
+      if (state.phase !== `battle` || state.answeredThisTurn) return;
+      const q = getQuestionById(state.currentQuestionId);
+      const chosenText = state.currentOptions[chosenIndex];
+      if (!chosenText) return;
+
+      const monster = MONSTERS[state.stageIndex];
+      const isCorrect = (chosenText === q.ans);
+
+      state.answeredThisTurn = true;
+      state.answeredCount += 1;
+
+      if (isCorrect) {
+        state.correctCount += 1;
+        state.streak += 1;
+        const dmg = state.atk;
+        state.monsterHp = Math.max(0, state.monsterHp - dmg);
+        state.gold += GOLD_PER_CORRECT;
+        state.totalGoldEarned += GOLD_PER_CORRECT;
+
+        const monsterDefeated = state.monsterHp <= 0;
+        if (monsterDefeated) {
+          state.gold += monster.bonusGold;
+          state.totalGoldEarned += monster.bonusGold;
+          state.logMessage = `太厲害了！你施展強大魔法擊敗了${monster.fullName}，額外獲得 ${monster.bonusGold} 金幣！`;
+          playTone(`victory`);
+        } else {
+          state.logMessage = `咒語命中！對${monster.fullName}造成 ${dmg} 點傷害，獲得 ${GOLD_PER_CORRECT} 金幣！`;
+          playTone(`hit`);
+        }
+
+        state.lastTurnResult = {
+          correct: true,
+          chosen: chosenText,
+          ans: q.ans,
+          dmg: dmg,
+          revived: false,
+          monsterDefeated: monsterDefeated
+        };
+        triggerBattleFx(`attack`, `-${dmg}`);
+      } else {
+        state.streak = 0;
+        const dmg = monster.atk;
+        state.hp = Math.max(0, state.hp - dmg);
+        state.mistakes.push({
+          q: q.q,
+          chosen: chosenText,
+          ans: q.ans,
+          tag: q.tag
+        });
+
+        let revived = false;
+        if (state.hp <= 0 && state.revivals > 0) {
+          state.revivals -= 1;
+          state.hp = REVIVE_HP;
+          revived = true;
+          state.logMessage = `答錯扣 ${dmg} HP 歸零！幸好「復活符」自動發動，回復 ${REVIVE_HP} HP！`;
+          playTone(`heal`);
+          triggerBattleFx(`heal`, `+${REVIVE_HP} HP`);
+        } else if (state.hp <= 0) {
+          state.logMessage = `糟糕！${monster.fullName}的反擊造成 ${dmg} 點傷害，魔法師體力耗盡了……`;
+          playTone(`hurt`);
+          triggerBattleFx(`counter`, `-${dmg} HP`);
+        } else {
+          state.logMessage = `答錯了！${monster.fullName}反擊扣 ${dmg} HP，正確答案是「${q.ans}」。`;
+          playTone(`hurt`);
+          triggerBattleFx(`counter`, `-${dmg} HP`);
+        }
+
+        state.lastTurnResult = {
+          correct: false,
+          chosen: chosenText,
+          ans: q.ans,
+          dmg: dmg,
+          revived: revived,
+          monsterDefeated: false
+        };
+      }
+
+      renderAll();
+      saveGameState();
+    }
+
+    function advanceTurn() {
+      if (state.phase !== `battle` || !state.answeredThisTurn) return;
+
+      // Check defeat
+      if (state.hp <= 0) {
+        state.phase = `defeat`;
+        updateBestRecord(false);
+        state.logMessage = `冒險暫時受挫，但別灰心！複習錯題後隨時都能再戰！`;
+        renderAll();
+        saveGameState();
+        return;
+      }
+
+      // Check stage clear
+      if (state.monsterHp <= 0) {
+        const clearedStageNum = state.stageIndex + 1;
+        if (clearedStageNum > state.bestRecord.maxStageCleared) {
+          state.bestRecord.maxStageCleared = clearedStageNum;
+        }
+
+        if (state.stageIndex >= MONSTERS.length - 1) {
+          state.phase = `victory`;
+          updateBestRecord(true);
+          state.logMessage = `恭喜通關！你成功擊敗暗影魔王，守護了《秋千上的婚禮》的森林祝福！`;
+          playTone(`victory`);
+          renderAll();
+          saveGameState();
+          return;
+        }
+
+        // Open Forest Magic Shop between stages
+        state.phase = `shop`;
+        state.answeredThisTurn = false;
+        state.lastTurnResult = null;
+        state.logMessage = `恭喜擊敗${MONSTERS[state.stageIndex].fullName}！進入森林魔法小舖補給裝備吧！`;
+        renderAll();
+        saveGameState();
+        return;
+      }
+
+      // Load next question
+      drawNextQuestion();
+      state.answeredThisTurn = false;
+      state.lastTurnResult = null;
+      renderAll();
+      saveGameState();
+    }
+
+    function drawNextQuestion() {
+      if (!Array.isArray(state.questionQueue) || state.questionQueue.length <= 1) {
+        state.questionQueue = shuffleArray(QUESTION_BANK.map(function (q) { return q.id; }));
+      } else {
+        state.questionQueue.shift();
+      }
+      state.currentQuestionId = state.questionQueue[0];
+      prepareQuestionOptions(state.currentQuestionId);
+    }
+
+    function buyShopItem(itemId) {
+      if (state.phase !== `shop`) return;
+      const item = SHOP_ITEMS[itemId];
+      if (!item || state.gold < item.price) return;
+
+      state.gold -= item.price;
+      if (itemId === `potion`) {
+        state.potions += 1;
+        state.logMessage = `購買了 1 瓶回血藥水（已放入背包）！`;
+      } else if (itemId === `crystal`) {
+        state.crystals += 1;
+        state.atk += 10;
+        state.logMessage = `裝備了攻擊水晶！魔法攻擊力永久提升至 ${state.atk}！`;
+      } else if (itemId === `revival`) {
+        state.revivals += 1;
+        state.logMessage = `購買了 1 張復活符！危急時刻將自動保護你！`;
+      }
+      playTone(`buy`);
+      renderAll();
+      saveGameState();
+    }
+
+    function usePotion() {
+      if (state.potions <= 0 || state.hp >= state.maxHp) return;
+      if (state.phase !== `battle` && state.phase !== `shop`) return;
+
+      state.potions -= 1;
+      const before = state.hp;
+      state.hp = Math.min(state.maxHp, state.hp + POTION_HEAL);
+      const healed = state.hp - before;
+      state.logMessage = `喝下回血藥水，回復了 ${healed} HP！目前生命值 ${state.hp} / ${state.maxHp}。`;
+      playTone(`heal`);
+      triggerBattleFx(`heal`, `+${healed} HP`);
+      renderAll();
+      saveGameState();
+    }
+
+    function proceedNextStage() {
+      if (state.phase !== `shop`) return;
+      state.stageIndex += 1;
+      const nextMonster = MONSTERS[state.stageIndex];
+      state.monsterHp = nextMonster.maxHp;
+      state.phase = `battle`;
+      drawNextQuestion();
+      state.answeredThisTurn = false;
+      state.lastTurnResult = null;
+      state.logMessage = nextMonster.intro;
+      renderAll();
+      saveGameState();
+    }
+
+    function retryCurrentStage() {
+      const targetStage = state.stageIndex;
+      const monster = MONSTERS[targetStage];
+      state.phase = `battle`;
+      state.hp = BASE_HP;
+      state.monsterHp = monster.maxHp;
+      state.answeredThisTurn = false;
+      state.lastTurnResult = null;
+      drawNextQuestion();
+      state.logMessage = `重新鼓起勇氣！以滿血 HP 100 再次挑戰第 ${targetStage + 1} 關：${monster.fullName}！`;
+      renderAll();
+      saveGameState();
+    }
+
+    function restartFullGame() {
+      const recordCopy = {
+        victories: state.bestRecord ? state.bestRecord.victories : 0,
+        bestAccuracy: state.bestRecord ? state.bestRecord.bestAccuracy : 0,
+        maxStageCleared: state.bestRecord ? state.bestRecord.maxStageCleared : 0
+      };
+      const soundKeep = state.soundOn;
+      state = createFreshState(recordCopy);
+      state.soundOn = soundKeep;
+      prepareQuestionOptions(state.currentQuestionId);
+      renderAll();
+      saveGameState();
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `確定重新開始？`;
+        btn.classList.add(`btn-armed`);
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `重新開始`;
+            btn.classList.remove(`btn-armed`);
+          }
+        }, 3200);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重新開始`;
+      btn.classList.remove(`btn-armed`);
+      restartFullGame();
+    }
+
+    function updateBestRecord(isVictory) {
+      if (!state.bestRecord) {
+        state.bestRecord = { victories: 0, bestAccuracy: 0, maxStageCleared: 0 };
+      }
+      const acc = state.answeredCount > 0 ? Math.round((state.correctCount / state.answeredCount) * 100) : 0;
+      if (acc > state.bestRecord.bestAccuracy) {
+        state.bestRecord.bestAccuracy = acc;
+      }
+      if (isVictory) {
+        state.bestRecord.victories += 1;
+        state.bestRecord.maxStageCleared = 5;
+      }
+    }
+
+    // =========================================================================
+    // 6. RENDERING FUNCTIONS
+    // =========================================================================
+    function renderAll() {
+      renderHeader();
+      renderStageStrip();
+      renderHud();
+      renderVisualStage();
+      renderActionPanel();
+    }
+
+    function renderHeader() {
+      const soundBtn = document.getElementById(`sound-toggle-btn`);
+      if (soundBtn) {
+        soundBtn.textContent = state.soundOn ? `音效：開啟` : `音效：關閉`;
+      }
+      const pill = document.getElementById(`best-record-pill`);
+      if (pill && state.bestRecord) {
+        if (state.bestRecord.victories > 0) {
+          pill.textContent = `已通關 ${state.bestRecord.victories} 次・最高正確率 ${state.bestRecord.bestAccuracy}%`;
+        } else if (state.bestRecord.maxStageCleared > 0) {
+          pill.textContent = `最高推進至第 ${state.bestRecord.maxStageCleared} 關`;
+        } else {
+          pill.textContent = `冒險紀錄：尚未通關`;
+        }
+      }
+    }
+
+    function renderStageStrip() {
+      const container = document.getElementById(`stage-strip-cells`);
+      if (!container) return;
+      let html = ``;
+      for (let i = 0; i < MONSTERS.length; i++) {
+        const m = MONSTERS[i];
+        let cls = `stage-cell`;
+        if (state.phase === `victory` || i < state.stageIndex) {
+          cls += ` is-done`;
+        } else if (i === state.stageIndex) {
+          cls += (state.phase === `shop`) ? ` is-done` : ` is-active`;
+        }
+        html += `<span class="${cls}"><span class="stage-cell-num">${i + 1}</span><span>${m.name}</span></span>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function renderHud() {
+      const hpText = document.getElementById(`hud-hp-text`);
+      const hpBar = document.getElementById(`hud-hp-bar`);
+      const hpAria = document.getElementById(`hud-hp-aria`);
+      const hpStatus = document.getElementById(`hud-hp-status`);
+      const atkText = document.getElementById(`hud-atk-text`);
+      const cryText = document.getElementById(`hud-crystal-count`);
+      const goldText = document.getElementById(`hud-gold-text`);
+      const potionCount = document.getElementById(`hud-potion-count`);
+      const potionBtn = document.getElementById(`quick-potion-btn`);
+      const reviveText = document.getElementById(`hud-revive-text`);
+
+      const hpPct = Math.max(0, Math.min(100, Math.round((state.hp / state.maxHp) * 100)));
+      if (hpText) hpText.textContent = String(state.hp);
+      if (hpBar) {
+        hpBar.style.width = `${hpPct}%`;
+        hpBar.classList.remove(`is-low`, `is-mid`);
+        if (hpPct <= 30) hpBar.classList.add(`is-low`);
+        else if (hpPct <= 60) hpBar.classList.add(`is-mid`);
+      }
+      if (hpAria) hpAria.setAttribute(`aria-valuenow`, String(state.hp));
+      if (hpStatus) {
+        if (state.hp <= 0) hpStatus.textContent = `體力耗盡`;
+        else if (state.hp <= 30) hpStatus.textContent = `急需回血`;
+        else if (state.hp <= 60) hpStatus.textContent = `注意血量`;
+        else hpStatus.textContent = `狀態良好`;
+      }
+
+      if (atkText) atkText.textContent = String(state.atk);
+      if (cryText) cryText.textContent = `攻擊水晶 ${state.crystals} 顆`;
+      if (goldText) goldText.textContent = String(state.gold);
+      if (potionCount) potionCount.textContent = String(state.potions);
+      if (reviveText) reviveText.textContent = `復活符 ${state.revivals} 張`;
+      if (potionBtn) {
+        const canDrink = state.potions > 0 && state.hp < state.maxHp && (state.phase === `battle` || state.phase === `shop`);
+        potionBtn.disabled = !canDrink;
+      }
+    }
+
+    function renderVisualStage() {
+      const badge = document.getElementById(`scene-mode-badge`);
+      const progress = document.getElementById(`scene-progress-text`);
+      const battleLayer = document.getElementById(`svg-battle-layer`);
+      const shopLayer = document.getElementById(`svg-shop-layer`);
+      const swingLayer = document.getElementById(`svg-victory-swing`);
+      const monsterWrap = document.getElementById(`svg-monster-wrap`);
+      const combatBars = document.getElementById(`combat-bars`);
+      const logStrip = document.getElementById(`combat-log-strip`);
+
+      const acc = state.answeredCount > 0 ? Math.round((state.correctCount / state.answeredCount) * 100) : 0;
+      if (progress) {
+        progress.textContent = `已作答 ${state.answeredCount} 題・正確率 ${acc}%`;
+      }
+      if (logStrip) {
+        logStrip.textContent = state.logMessage;
+      }
+
+      const monster = MONSTERS[state.stageIndex];
+      if (state.phase === `shop`) {
+        if (badge) badge.textContent = `森林魔法小舖・整裝補給`;
+        if (battleLayer) battleLayer.style.display = `none`;
+        if (shopLayer) shopLayer.style.display = `inline`;
+        if (combatBars) combatBars.style.display = `none`;
+        return;
+      }
+
+      if (battleLayer) battleLayer.style.display = `inline`;
+      if (shopLayer) shopLayer.style.display = `none`;
+      if (combatBars) combatBars.style.display = `grid`;
+
+      // Show only active monster SVG
+      for (let i = 0; i < MONSTERS.length; i++) {
+        const art = document.getElementById(`monster-art-${i}`);
+        if (art) {
+          art.style.display = (i === state.stageIndex && state.phase !== `victory`) ? `inline` : `none`;
+        }
+      }
+
+      if (state.phase === `victory`) {
+        if (badge) badge.textContent = `冒險凱旋・秋千祝福廣場`;
+        if (swingLayer) swingLayer.style.display = `inline`;
+        if (monsterWrap) monsterWrap.style.display = `none`;
+      } else if (state.phase === `defeat`) {
+        if (badge) badge.textContent = `挑戰失敗・森林營火休憩`;
+        if (swingLayer) swingLayer.style.display = `none`;
+        if (monsterWrap) monsterWrap.style.display = `inline`;
+      } else {
+        if (badge) badge.textContent = monster.scene;
+        if (swingLayer) swingLayer.style.display = `none`;
+        if (monsterWrap) monsterWrap.style.display = `inline`;
+      }
+
+      // Stage combat bars
+      const spHp = document.getElementById(`stage-player-hp`);
+      const spBar = document.getElementById(`stage-player-bar`);
+      const smName = document.getElementById(`stage-monster-name`);
+      const smHp = document.getElementById(`stage-monster-hp`);
+      const smBar = document.getElementById(`stage-monster-bar`);
+
+      const pPct = Math.max(0, Math.min(100, Math.round((state.hp / state.maxHp) * 100)));
+      const mPct = Math.max(0, Math.min(100, Math.round((state.monsterHp / monster.maxHp) * 100)));
+      if (spHp) spHp.textContent = `${state.hp} / ${state.maxHp} HP`;
+      if (spBar) {
+        spBar.style.width = `${pPct}%`;
+        spBar.classList.remove(`is-low`, `is-mid`);
+        if (pPct <= 30) spBar.classList.add(`is-low`);
+        else if (pPct <= 60) spBar.classList.add(`is-mid`);
+      }
+      if (smName) smName.textContent = `第 ${state.stageIndex + 1} 關：${monster.fullName}`;
+      if (smHp) smHp.textContent = `${state.monsterHp} / ${monster.maxHp} HP`;
+      if (smBar) smBar.style.width = `${mPct}%`;
+    }
+
+    function renderActionPanel() {
+      const panel = document.getElementById(`action-panel`);
+      if (!panel) return;
+
+      panel.classList.remove(`is-leaf-highlight`);
+
+      if (state.phase === `battle`) {
+        renderBattlePanel(panel);
+      } else if (state.phase === `shop`) {
+        panel.classList.add(`is-leaf-highlight`);
+        renderShopPanel(panel);
+      } else {
+        renderResultPanel(panel);
+      }
+    }
+
+    function renderBattlePanel(panel) {
+      const q = getQuestionById(state.currentQuestionId);
+      const letters = [`A`, `B`, `C`, `D`];
+      const monster = MONSTERS[state.stageIndex];
+
+      let optionsHtml = ``;
+      for (let i = 0; i < state.currentOptions.length; i++) {
+        const optText = state.currentOptions[i];
+        let cls = `option-btn`;
+        let disabledAttr = ``;
+
+        if (state.answeredThisTurn && state.lastTurnResult) {
+          disabledAttr = `disabled`;
+          if (optText === state.lastTurnResult.ans) {
+            cls += ` is-correct`;
+          } else if (optText === state.lastTurnResult.chosen && !state.lastTurnResult.correct) {
+            cls += ` is-wrong`;
+          }
+        }
+
+        optionsHtml += `
+          <button type="button" class="${cls}" ${disabledAttr} onclick="selectAnswer(${i})">
+            <span class="option-letter">${letters[i]}</span>
+            <span>${escapeHtml(optText)}</span>
+          </button>
+        `;
+      }
+
+      let feedbackHtml = ``;
+      if (state.answeredThisTurn && state.lastTurnResult) {
+        const res = state.lastTurnResult;
+        let boxCls = `feedback-panel `;
+        let title = ``;
+        let detail = ``;
+        let nextLabel = `繼續施展下一發咒語 →`;
+
+        if (res.correct) {
+          boxCls += `is-success`;
+          title = res.monsterDefeated
+            ? `太棒了！擊敗了${monster.fullName}！`
+            : `答對了！魔法命中目標！`;
+          detail = res.monsterDefeated
+            ? `造成 ${res.dmg} 點傷害，並獲得過關獎金 ${monster.bonusGold} 金幣！`
+            : `對${monster.fullName}造成 ${res.dmg} 點傷害，獲得 ${GOLD_PER_CORRECT} 金幣。`;
+          if (res.monsterDefeated) {
+            nextLabel = state.stageIndex >= MONSTERS.length - 1 ? `查看冒險結算成績 →` : `前往森林魔法小舖 →`;
+          }
+        } else if (res.revived) {
+          boxCls += `is-revive`;
+          title = `復活符發動！絕處逢生！`;
+          detail = `這題的正確答案是「${escapeHtml(res.ans)}」。雖然受到 ${res.dmg} 點傷害，復活符替你回復了 ${REVIVE_HP} HP！`;
+        } else {
+          boxCls += `is-danger`;
+          title = state.hp <= 0 ? `體力歸零，挑戰失敗！` : `答錯了！遭到${monster.fullName}反擊 -${res.dmg} HP`;
+          detail = `正確答案是：「${escapeHtml(res.ans)}」`;
+          if (state.hp <= 0) {
+            nextLabel = `查看結算與重試選項 →`;
+          }
+        }
+
+        feedbackHtml = `
+          <div class="${boxCls}">
+            <p class="feedback-title">${title}</p>
+            <p class="feedback-detail">${detail}</p>
+            <div>
+              <button type="button" class="btn btn-primary" id="next-turn-btn" onclick="advanceTurn()">
+                ${nextLabel}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      const streakHtml = state.streak >= 2
+        ? `<span class="streak-tag">連續答對 ${state.streak} 題！</span>`
+        : `<span class="streak-tag">第 ${state.stageIndex + 1} 關／共 5 關</span>`;
+
+      panel.innerHTML = `
+        <div class="question-meta">
+          <span class="topic-tag">${escapeHtml(q.tag)}</span>
+          ${streakHtml}
+        </div>
+        <h2 class="question-title">${escapeHtml(q.q)}</h2>
+        <div class="options-list">
+          ${optionsHtml}
+        </div>
+        ${feedbackHtml}
+        <p class="keyboard-hint">提示：答題前若血量偏低，可點擊上方背包中的「回血藥水」補充 HP。</p>
+      `;
+    }
+
+    function renderShopPanel(panel) {
+      const nextMonster = MONSTERS[state.stageIndex + 1];
+      const canBuyPotion = state.gold >= SHOP_ITEMS.potion.price;
+      const canBuyCrystal = state.gold >= SHOP_ITEMS.crystal.price;
+      const canBuyRevival = state.gold >= SHOP_ITEMS.revival.price;
+
+      panel.innerHTML = `
+        <div class="question-meta">
+          <span class="topic-tag">森林魔法小舖</span>
+          <span class="streak-tag">持有金幣：${state.gold} 枚</span>
+        </div>
+        <h2 class="question-title">第 ${state.stageIndex + 1} 關勝利！整裝迎接第 ${state.stageIndex + 2} 關「${nextMonster.fullName}」</h2>
+        <div class="shop-grid">
+          <div class="shop-item">
+            <div class="shop-item-info">
+              <div class="shop-icon-box" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 32 32">
+                  <rect x="13" y="4" width="6" height="5" rx="1" fill="var(--pencil-bark)"/>
+                  <circle cx="16" cy="19" r="9" fill="var(--pencil-potion)" stroke="var(--pencil-ink)" stroke-width="1.6"/>
+                  <circle cx="13" cy="16" r="2.5" fill="var(--pencil-potion-light)"/>
+                </svg>
+              </div>
+              <div>
+                <p class="shop-item-title">${SHOP_ITEMS.potion.name}（目前 ${state.potions} 瓶）</p>
+                <p class="shop-item-desc">${SHOP_ITEMS.potion.desc}</p>
+              </div>
+            </div>
+            <div class="shop-item-actions">
+              <span class="price-badge">${SHOP_ITEMS.potion.price} 金幣</span>
+              <button type="button" class="btn btn-primary btn-compact" ${canBuyPotion ? `` : `disabled`} onclick="buyShopItem('potion')">
+                購買
+              </button>
+            </div>
+          </div>
+
+          <div class="shop-item">
+            <div class="shop-item-info">
+              <div class="shop-icon-box" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 32 32">
+                  <polygon points="16,3 25,16 16,29 7,16" fill="var(--pencil-crystal)" stroke="var(--pencil-ink)" stroke-width="1.6"/>
+                  <polygon points="16,3 21,16 16,29" fill="var(--pencil-crystal-glow)" fill-opacity="0.55"/>
+                </svg>
+              </div>
+              <div>
+                <p class="shop-item-title">${SHOP_ITEMS.crystal.name}（目前攻擊 ${state.atk}）</p>
+                <p class="shop-item-desc">${SHOP_ITEMS.crystal.desc}</p>
+              </div>
+            </div>
+            <div class="shop-item-actions">
+              <span class="price-badge">${SHOP_ITEMS.crystal.price} 金幣</span>
+              <button type="button" class="btn btn-primary btn-compact" ${canBuyCrystal ? `` : `disabled`} onclick="buyShopItem('crystal')">
+                購買
+              </button>
+            </div>
+          </div>
+
+          <div class="shop-item">
+            <div class="shop-item-info">
+              <div class="shop-icon-box" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 32 32">
+                  <rect x="8" y="4" width="16" height="24" rx="3" fill="var(--pencil-charm-light)" stroke="var(--pencil-ink)" stroke-width="1.6"/>
+                  <circle cx="16" cy="16" r="5" fill="var(--pencil-charm)"/>
+                </svg>
+              </div>
+              <div>
+                <p class="shop-item-title">${SHOP_ITEMS.revival.name}（目前 ${state.revivals} 張）</p>
+                <p class="shop-item-desc">${SHOP_ITEMS.revival.desc}</p>
+              </div>
+            </div>
+            <div class="shop-item-actions">
+              <span class="price-badge">${SHOP_ITEMS.revival.price} 金幣</span>
+              <button type="button" class="btn btn-primary btn-compact" ${canBuyRevival ? `` : `disabled`} onclick="buyShopItem('revival')">
+                購買
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-actions">
+          <button type="button" class="btn btn-primary" onclick="proceedNextStage()">
+            前往第 ${state.stageIndex + 2} 關：挑戰${nextMonster.fullName} →
+          </button>
+        </div>
+      `;
+    }
+
+    function renderResultPanel(panel) {
+      const isWin = state.phase === `victory`;
+      const acc = state.answeredCount > 0 ? Math.round((state.correctCount / state.answeredCount) * 100) : 0;
+
+      let rank = `見習旅人`;
+      if (isWin) {
+        if (acc >= 90) rank = `S 級・百合大魔導師`;
+        else if (acc >= 75) rank = `A 級・森林守護法師`;
+        else rank = `B 級・勇敢冒險法師`;
+      }
+
+      const clearedCount = isWin ? 5 : state.stageIndex;
+      let mistakesHtml = ``;
+      if (state.mistakes.length === 0) {
+        mistakesHtml = `<p class="feedback-detail">太驚人了！本次冒險零失誤，全部題目一次答對！</p>`;
+      } else {
+        let cards = ``;
+        for (let i = 0; i < state.mistakes.length; i++) {
+          const m = state.mistakes[i];
+          cards += `
+            <div class="mistake-card">
+              <p class="mistake-q">${i + 1}. ${escapeHtml(m.q)}</p>
+              <p class="mistake-chosen">你的選擇：${escapeHtml(m.chosen)}</p>
+              <p class="mistake-ans">正確答案：${escapeHtml(m.ans)}</p>
+            </div>
+          `;
+        }
+        mistakesHtml = `<div class="mistake-list">${cards}</div>`;
+      }
+
+      const retryStageBtn = !isWin
+        ? `<button type="button" class="btn btn-primary" onclick="retryCurrentStage()">滿血重試第 ${state.stageIndex + 1} 關（${MONSTERS[state.stageIndex].name}）</button>`
+        : ``;
+
+      panel.innerHTML = `
+        <div class="question-meta">
+          <span class="topic-tag">${isWin ? `冒險通關結算` : `挑戰失敗結算`}</span>
+          <span class="streak-tag">稱號：${rank}</span>
+        </div>
+        <h2 class="question-title">${isWin ? `恭喜擊敗暗影魔王！完成《秋千上的婚禮》全 5 關試煉！` : `在第 ${state.stageIndex + 1} 關「${MONSTERS[state.stageIndex].fullName}」倒下了……`}</h2>
+
+        <div class="summary-metrics">
+          <div class="metric-tile">
+            <div class="metric-label">通關進度</div>
+            <div class="metric-val">${clearedCount} / 5 關</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-label">答對率</div>
+            <div class="metric-val">${acc}%</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-label">答對 / 總題數</div>
+            <div class="metric-val">${state.correctCount} / ${state.answeredCount}</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-label">累積金幣</div>
+            <div class="metric-val">${state.totalGoldEarned}</div>
+          </div>
+        </div>
+
+        <div>
+          <p class="kicker">錯題複習本（共 ${state.mistakes.length} 題）</p>
+          ${mistakesHtml}
+        </div>
+
+        <div class="summary-actions">
+          ${retryStageBtn}
+          <button type="button" class="btn ${isWin ? `btn-primary` : `btn-secondary`}" onclick="restartFullGame()">
+            從第 1 關重新開始冒險
+          </button>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    // Keyboard shortcuts: 1-4 / A-D to pick option, Enter to continue
+    document.addEventListener(`keydown`, function (e) {
+      if (state.phase !== `battle`) return;
+      const key = e.key.toUpperCase();
+      if (!state.answeredThisTurn) {
+        if (key === `1` || key === `A`) selectAnswer(0);
+        else if (key === `2` || key === `B`) selectAnswer(1);
+        else if (key === `3` || key === `C`) selectAnswer(2);
+        else if (key === `4` || key === `D`) selectAnswer(3);
+      } else if (e.key === `Enter` || e.key === ` `) {
+        const nextBtn = document.getElementById(`next-turn-btn`);
+        if (nextBtn) {
+          e.preventDefault();
+          advanceTurn();
+        }
+      }
+    });
+
+    // Boot application
+    document.addEventListener(`DOMContentLoaded`, function () {
+      initApp();
+    });
+  </script>
+</body>
+</html>
